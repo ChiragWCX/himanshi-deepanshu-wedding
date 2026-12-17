@@ -1,0 +1,8 @@
+# Exclude raw high-res design source folder (~57 MB) from deployment
+drive-download-20261214T093723Z-1-001/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
