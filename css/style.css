@@ -1018,11 +1018,11 @@ a:focus-visible,
 
 .event-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.38fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: baseline;
-  column-gap: 12px;
+  column-gap: 10px;
   font-family: var(--font-serif);
-  font-size: clamp(20px, 5.4vw, 24px);
+  font-size: clamp(17.5px, 4.8vw, 22px);
   line-height: 1.38;
   color: var(--gold-main);
   transform: translateY(6px);
@@ -1034,7 +1034,7 @@ a:focus-visible,
 }
 
 .event-time {
-  text-align: right;
+  text-align: center;
   white-space: nowrap;
 }
 
@@ -1044,7 +1044,7 @@ a:focus-visible,
 }
 
 .event-name {
-  text-align: left;
+  text-align: center;
 }
 
 /* ==========================================================================
