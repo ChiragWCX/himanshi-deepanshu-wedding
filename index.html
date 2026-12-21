@@ -7,16 +7,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <title>Himanshi &amp; Deepanshu | Wedding Invitation (21–23 Jan 2027)</title>
+  <title>Deepanshu &amp; Himanshi | Wedding Invitation (21–23 Jan 2027)</title>
   <meta
     name="description"
-    content="With the blessings of Shri Ganesha &amp; family, you are cordially invited to celebrate the wedding of Himanshi &amp; Deepanshu on 21st – 23rd January 2027 at Hotel Shiv Vilas Palace, Bharatpur."
+    content="With the blessings of Shri Ganesha &amp; family, you are cordially invited to celebrate the wedding of Deepanshu &amp; Himanshi on 21st – 23rd January 2027 at Hotel Shiv Vilas Palace, Bharatpur."
   />
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chiragwcx.github.io/himanshi-deepanshu-wedding/" />
-  <meta property="og:title" content="Himanshi &amp; Deepanshu — Wedding Invitation" />
+  <meta property="og:title" content="Deepanshu &amp; Himanshi — Wedding Invitation" />
   <meta
     property="og:description"
     content="21st – 23rd January 2027 · Hotel Shiv Vilas Palace, Bharatpur · #Deepinlovewithhimanshi"
@@ -31,7 +31,7 @@
   <link rel="preload" as="image" href="./assets/crest-logo.webp" />
   <link rel="preload" as="image" href="./assets/flower-bg.webp" />
 
-  <!-- Optional online fonts for Devanagari Hindi & calligraphic punctuation fallback -->
+  <!-- Online fonts for Devanagari Hindi & calligraphic fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -47,8 +47,10 @@
 
   <!-- Mobile-only Invitation Shell -->
   <main class="mobile-shell" id="invitationShell">
-    <!-- Top Scroll Progress Gold Thread -->
-    <div class="scroll-thread" id="scrollThread" aria-hidden="true"></div>
+    <!-- Top Scroll Progress Gold Thread (GPU-composited scaleX) -->
+    <div class="scroll-thread" aria-hidden="true">
+      <div class="scroll-thread-fill" id="scrollThreadFill"></div>
+    </div>
 
     <!-- Ambient Gold Dust & Petal Particle Canvas -->
     <canvas class="particles-canvas" id="particlesCanvas" aria-hidden="true"></canvas>
@@ -105,7 +107,7 @@
           <div class="crest-logo-wrap">
             <img
               src="./assets/crest-logo.webp"
-              alt="Himanshi &amp; Deepanshu Monogram — Forever &amp; Always Together"
+              alt="Deepanshu &amp; Himanshi Monogram — Forever &amp; Always Together"
               class="crest-logo"
               width="700"
               height="700"
@@ -119,33 +121,33 @@
     <!-- 3. Couple Names & Wedding Dates Banner -->
     <section class="solid-banner couple-banner" data-animate="reveal-up" aria-label="Couple and Wedding Dates">
       <h2 class="couple-names">
-        <span class="script-text name-left">Himanshi</span>
+        <span class="script-text name-left">Deepanshu</span>
         <span class="amp">&amp;</span>
-        <span class="script-text name-right">Deepanshu</span>
+        <span class="script-text name-right">Himanshi</span>
       </h2>
       <p class="wedding-dates">
         21<sup>st</sup> &ndash; 23<sup>rd</sup> January 2027
       </p>
     </section>
 
-    <!-- 4. Live Wedding Countdown Section -->
-    <section class="damask-section countdown-section" aria-label="Countdown to Wedding">
+    <!-- 4. Live Wedding Countdown Section (Hindi Labels per PDF) -->
+    <section class="damask-section countdown-section" aria-label="विवाह काउंटडाउन — Countdown to Wedding">
       <div class="countdown-grid" id="countdownGrid" data-animate="stagger-cards">
         <div class="countdown-box gold-card">
           <span class="count-num" id="cdDays">00</span>
-          <span class="count-label script-text">Days</span>
+          <span class="count-label hindi-label" lang="hi">दिन</span>
         </div>
         <div class="countdown-box gold-card">
           <span class="count-num" id="cdHours">00</span>
-          <span class="count-label script-text">Hour</span>
+          <span class="count-label hindi-label" lang="hi">घंटे</span>
         </div>
         <div class="countdown-box gold-card">
           <span class="count-num" id="cdMins">00</span>
-          <span class="count-label script-text">Min</span>
+          <span class="count-label hindi-label" lang="hi">मिनट</span>
         </div>
         <div class="countdown-box gold-card">
           <span class="count-num" id="cdSecs">00</span>
-          <span class="count-label script-text">Sec</span>
+          <span class="count-label hindi-label" lang="hi">सेकंड</span>
         </div>
       </div>
       <p class="countdown-status" id="countdownStatus" aria-live="polite"></p>
@@ -173,61 +175,63 @@
       </p>
     </section>
 
-    <!-- 6. Bride Side, Groom Side & Royal Couple Portrait -->
-    <section class="damask-section families-section" aria-label="Bride and Groom Families">
+    <!-- 6. Groom Side (Top) & Bride Side (Bottom) in Hindi + Overlapping Couple Portrait -->
+    <section class="damask-section families-section" aria-label="वर एवं वधू पक्ष">
       <div class="families-stage">
         <div class="family-cards-col">
-          <!-- Bride Side Card -->
-          <article class="family-card gold-card" data-animate="slide-left">
-            <div class="portrait-wrap">
-              <img
-                src="./assets/bride-portrait.webp"
-                alt="Bride Miniature Portrait"
-                class="family-portrait"
-                loading="lazy"
-                width="420"
-                height="557"
-              />
-            </div>
-            <h3 class="family-heading script-text">Bride Side</h3>
-            <div class="family-names">
-              <p>Mrs. Kanchan Agarwal</p>
-              <p class="family-amp">&amp;</p>
-              <p>Mr. Vishal Agarwal</p>
-            </div>
-          </article>
-
-          <!-- Groom Side Card -->
-          <article class="family-card gold-card" data-animate="slide-left">
+          <!-- Groom Side Card (Top per new PDF, in Hindi) -->
+          <article class="family-card gold-card" data-animate="slide-left" lang="hi">
             <div class="portrait-wrap">
               <img
                 src="./assets/groom-portrait.webp"
-                alt="Groom Miniature Portrait"
+                alt="वर चित्र"
                 class="family-portrait"
                 loading="lazy"
                 width="420"
                 height="540"
               />
             </div>
-            <h3 class="family-heading script-text">Groom Side</h3>
-            <div class="family-names">
-              <p>Mrs. Nisha Bansal</p>
+            <h3 class="family-heading hindi-heading">वर पक्ष</h3>
+            <div class="family-names hindi-names">
+              <p>श्रीमती निशा बंसल</p>
               <p class="family-amp">&amp;</p>
-              <p>Mr. Dheeraj Bansal</p>
+              <p>श्री धीरज बंसल</p>
+            </div>
+          </article>
+
+          <!-- Bride Side Card (Bottom per new PDF, in Hindi) -->
+          <article class="family-card gold-card" data-animate="slide-left" lang="hi">
+            <div class="portrait-wrap">
+              <img
+                src="./assets/bride-portrait.webp"
+                alt="वधू चित्र"
+                class="family-portrait"
+                loading="lazy"
+                width="420"
+                height="557"
+              />
+            </div>
+            <h3 class="family-heading hindi-heading">वधू पक्ष</h3>
+            <div class="family-names hindi-names">
+              <p>श्रीमती कंचन अग्रवाल</p>
+              <p class="family-amp">&amp;</p>
+              <p>श्री विशाल अग्रवाल</p>
             </div>
           </article>
         </div>
 
         <!-- Overlapping Full-Length Couple Illustration -->
         <div class="couple-art-layer" id="coupleArtLayer" data-animate="couple-enter">
-          <img
-            src="./assets/couple.webp"
-            alt="Himanshi and Deepanshu Illustrated Wedding Portrait"
-            class="couple-art"
-            loading="lazy"
-            width="900"
-            height="1279"
-          />
+          <div class="couple-parallax" id="coupleParallax">
+            <img
+              src="./assets/couple.webp"
+              alt="Deepanshu and Himanshi Illustrated Wedding Portrait"
+              class="couple-art"
+              loading="lazy"
+              width="900"
+              height="1279"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -237,99 +241,156 @@
       <p class="hashtag-text">#Deepinlovewithhimanshi</p>
     </div>
 
-    <!-- 8. Three-Day Wedding Itinerary -->
+    <!-- 8. Interactive Elephant Wedding Dates (Click to Reveal Events) -->
     <section class="damask-section events-section" aria-label="Wedding Ceremonies Schedule">
-      <!-- Day 1: 21st January -->
-      <article class="event-card gold-card" data-animate="card-rise">
-        <h3 class="event-date-heading">
-          <span class="date-num">21<sup>st</sup></span>
-          <span class="date-month script-text">January</span>
-        </h3>
-        <ul class="event-list">
-          <li class="event-row">
-            <span class="event-time">09:00 Am</span>
-            <span class="event-sep" aria-hidden="true">-</span>
-            <span class="event-name">Mehendi</span>
-          </li>
-          <li class="event-row">
-            <span class="event-time">03:00 Pm</span>
-            <span class="event-sep" aria-hidden="true">-</span>
-            <span class="event-name">Myra Bhat</span>
-          </li>
-          <li class="event-row">
-            <span class="event-time">08:00 Pm</span>
-            <span class="event-sep" aria-hidden="true">-</span>
-            <span class="event-name">Sufi &amp; Cocktail</span>
-          </li>
-        </ul>
+      <!-- Day 1: 22nd January -->
+      <article class="event-card gold-card" data-animate="card-rise" data-event-card>
+        <button
+          type="button"
+          class="date-trigger"
+          aria-expanded="false"
+          aria-controls="events-jan22"
+        >
+          <span class="elephant-wrap elephant-left" aria-hidden="true">
+            <img
+              src="./assets/elephant.webp"
+              alt=""
+              class="elephant-img"
+              loading="lazy"
+              width="440"
+              height="455"
+            />
+          </span>
+
+          <span class="date-center">
+            <span class="date-num-lg">22<sup>nd</sup></span>
+            <span class="date-month-lg script-text">January</span>
+            <span class="tap-reveal-pill">
+              <span class="tap-label">Tap for Events</span>
+              <svg class="tap-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </span>
+
+          <span class="elephant-wrap elephant-right" aria-hidden="true">
+            <img
+              src="./assets/elephant.webp"
+              alt=""
+              class="elephant-img"
+              loading="lazy"
+              width="440"
+              height="455"
+            />
+          </span>
+        </button>
+
+        <div class="event-panel" id="events-jan22" aria-hidden="true">
+          <div class="event-panel-inner">
+            <div class="event-divider" aria-hidden="true"></div>
+            <ul class="event-list">
+              <li class="event-row">
+                <span class="event-time">11:00 Am</span>
+                <span class="event-sep" aria-hidden="true">-</span>
+                <span class="event-name">Haldi</span>
+              </li>
+              <li class="event-row">
+                <span class="event-time">06:00 Pm</span>
+                <span class="event-sep" aria-hidden="true">-</span>
+                <span class="event-name">Lagan</span>
+              </li>
+              <li class="event-row">
+                <span class="event-time">07:00 Pm</span>
+                <span class="event-sep" aria-hidden="true">-</span>
+                <span class="event-name">Sangeet</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </article>
 
-      <!-- Day 2: 22nd January -->
-      <article class="event-card gold-card" data-animate="card-rise">
-        <h3 class="event-date-heading">
-          <span class="date-num">22<sup>nd</sup></span>
-          <span class="date-month script-text">January</span>
-        </h3>
-        <ul class="event-list">
-          <li class="event-row">
-            <span class="event-time">11:00 Am</span>
-            <span class="event-sep" aria-hidden="true">-</span>
-            <span class="event-name">Haldi</span>
-          </li>
-          <li class="event-row">
-            <span class="event-time">05:00 Pm</span>
-            <span class="event-sep" aria-hidden="true">-</span>
-            <span class="event-name">Lagan</span>
-          </li>
-          <li class="event-row">
-            <span class="event-time">07:00 Pm</span>
-            <span class="event-sep" aria-hidden="true">-</span>
-            <span class="event-name">Sangeet</span>
-          </li>
-        </ul>
-      </article>
+      <!-- Day 2: 23rd January -->
+      <article class="event-card gold-card" data-animate="card-rise" data-event-card>
+        <button
+          type="button"
+          class="date-trigger"
+          aria-expanded="false"
+          aria-controls="events-jan23"
+        >
+          <span class="elephant-wrap elephant-left" aria-hidden="true">
+            <img
+              src="./assets/elephant.webp"
+              alt=""
+              class="elephant-img"
+              loading="lazy"
+              width="440"
+              height="455"
+            />
+          </span>
 
-      <!-- Day 3: 23rd January -->
-      <article class="event-card gold-card" data-animate="card-rise">
-        <h3 class="event-date-heading">
-          <span class="date-num">23<sup>rd</sup></span>
-          <span class="date-month script-text">January</span>
-        </h3>
-        <ul class="event-list">
-          <li class="event-row">
-            <span class="event-time">10:00 Am</span>
-            <span class="event-sep" aria-hidden="true">-</span>
-            <span class="event-name">Chak Poojan</span>
-          </li>
-          <li class="event-row">
-            <span class="event-time">07:00 Pm</span>
-            <span class="event-sep" aria-hidden="true">-</span>
-            <span class="event-name">Baraat Welcome</span>
-          </li>
-          <li class="event-row">
-            <span class="event-time">Midnight</span>
-            <span class="event-sep" aria-hidden="true">-</span>
-            <span class="event-name">Pheras</span>
-          </li>
-        </ul>
+          <span class="date-center">
+            <span class="date-num-lg">23<sup>rd</sup></span>
+            <span class="date-month-lg script-text">January</span>
+            <span class="tap-reveal-pill">
+              <span class="tap-label">Tap for Events</span>
+              <svg class="tap-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </span>
+
+          <span class="elephant-wrap elephant-right" aria-hidden="true">
+            <img
+              src="./assets/elephant.webp"
+              alt=""
+              class="elephant-img"
+              loading="lazy"
+              width="440"
+              height="455"
+            />
+          </span>
+        </button>
+
+        <div class="event-panel" id="events-jan23" aria-hidden="true">
+          <div class="event-panel-inner">
+            <div class="event-divider" aria-hidden="true"></div>
+            <ul class="event-list">
+              <li class="event-row">
+                <span class="event-time">10:00 Am</span>
+                <span class="event-sep" aria-hidden="true">-</span>
+                <span class="event-name">Chak Poojan</span>
+              </li>
+              <li class="event-row">
+                <span class="event-time">07:00 Pm</span>
+                <span class="event-sep" aria-hidden="true">-</span>
+                <span class="event-name">Baraat Welcome</span>
+              </li>
+              <li class="event-row">
+                <span class="event-time">Midnight</span>
+                <span class="event-sep" aria-hidden="true">-</span>
+                <span class="event-name">Pheras</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </article>
     </section>
 
-    <!-- 9. Venue & Map Card -->
-    <section class="damask-section venue-section" aria-label="Wedding Venue">
-      <article class="venue-card gold-card" data-animate="card-rise">
-        <h3 class="venue-heading script-text">Venue</h3>
+    <!-- 9. Venue & Map Card (Hindi per PDF) -->
+    <section class="damask-section venue-section" aria-label="विवाह स्थल">
+      <article class="venue-card gold-card" data-animate="card-rise" lang="hi">
+        <h3 class="venue-heading hindi-venue-title">विवाह स्थल</h3>
 
         <a
           href="https://www.google.com/maps/search/?api=1&query=Hotel+Shiv+Vilas+Palace+Saras+Chauraha+NH-21+Agra+Rd+Bharatpur+Rajasthan+321001"
           target="_blank"
           rel="noopener noreferrer"
           class="map-frame"
-          aria-label="Open Hotel Shiv Vilas Palace in Google Maps"
+          aria-label="गूगल मैप्स में होटल शिव विलास पैलेस खोलें"
         >
           <img
             src="./assets/venue-map.webp"
-            alt="Map showing Hotel Shiv Vilas Palace, NH-21 Agra Road, Bharatpur"
+            alt="होटल शिव विलास पैलेस, एनएच-21 आगरा रोड, भरतपुर का मानचित्र"
             class="venue-map-img"
             loading="lazy"
             width="960"
@@ -339,14 +400,14 @@
             <span class="beacon-ring"></span>
             <span class="beacon-ring beacon-ring-2"></span>
           </span>
-          <span class="map-tap-chip">Tap for Google Maps</span>
+          <span class="map-tap-chip">गूगल मैप्स देखें</span>
         </a>
 
-        <h4 class="venue-name script-text">Hotel Shiv Vilas Palace</h4>
-        <address class="venue-address">
-          Saras Chauraha, NH-21, Agra Rd,<br />
-          Bharatpur, Nagla Chandmari,<br />
-          Rajasthan 321001
+        <h4 class="venue-name hindi-venue-name">होटल शिव विलास पैलेस</h4>
+        <address class="venue-address hindi-address">
+          सरस चौराहा, एनएच-21, आगरा रोड,<br />
+          भरतपुर, नगला चांदमारी,<br />
+          राजस्थान 321001
         </address>
 
         <a
@@ -359,34 +420,38 @@
             <path d="M12 21s-6.5-5.3-6.5-11a6.5 6.5 0 1 1 13 0c0 5.7-6.5 11-6.5 11z"></path>
             <circle cx="12" cy="10" r="2.3"></circle>
           </svg>
-          <span>Get Directions</span>
+          <span>दिशा-निर्देश देखें</span>
         </a>
       </article>
     </section>
 
-    <!-- 10. Blessing Message & RSVP Card -->
-    <section class="damask-section rsvp-section" aria-label="Blessings and RSVP">
+    <!-- 10. Blessing Message, RSVP, Special Request & Hindi Business Firms Card -->
+    <section class="damask-section rsvp-section" aria-label="Blessings, RSVP and Business Firms">
       <article class="rsvp-card gold-card" data-animate="card-rise">
         <p class="rsvp-poem script-text">
           Your presence will make the special day even more beautiful. Join us as we celebrate love, laughter, and the beginning of forever.
         </p>
+
         <p class="rsvp-kicker">RSVP</p>
         <p class="rsvp-hosts">Nisha &amp; Dheeraj Bansal</p>
         <p class="rsvp-family">(All Entire Bansal Family)</p>
-      </article>
-    </section>
 
-    <!-- 11. Associated Business Firms in Hindi (प्रतिष्ठान) -->
-    <section class="damask-section firms-section" aria-label="प्रतिष्ठान — Business Firms">
-      <article class="firms-card gold-card" data-animate="card-rise">
         <div class="ornament-divider" aria-hidden="true">
           <span class="ornament-line"></span>
-          <span class="ornament-diamond"></span>
+          <span class="ornament-diamonds"><span></span><span></span><span></span></span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <p class="special-kicker">SPECIAL REQUEST</p>
+        <p class="special-name">SHRISHTI BANSAL</p>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-diamonds"><span></span><span></span><span></span></span>
           <span class="ornament-line"></span>
         </div>
 
         <h3 class="firms-heading" lang="hi">प्रतिष्ठान</h3>
-
         <ul class="firms-list" lang="hi">
           <li class="firm-item">
             <span class="firm-name">माँ भगवती रोड लाइन्स</span>
@@ -401,12 +466,6 @@
             <span class="firm-place">नई मंडी, भरतपुर</span>
           </li>
         </ul>
-
-        <div class="ornament-divider ornament-bottom" aria-hidden="true">
-          <span class="ornament-line"></span>
-          <span class="ornament-diamond"></span>
-          <span class="ornament-line"></span>
-        </div>
       </article>
     </section>
 

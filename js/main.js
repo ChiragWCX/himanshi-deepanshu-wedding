@@ -24,10 +24,8 @@
     clearTimeout(curtainTimer);
     curtain.classList.remove('is-done', 'is-opening');
     curtain.style.display = 'flex';
-    // Force layout flush so replay transition always fires cleanly
-    void curtain.offsetWidth;
 
-    const holdMs = immediateReveal ? 260 : 580;
+    const holdMs = immediateReveal ? 220 : 520;
     curtainTimer = setTimeout(() => {
       curtain.classList.add('is-opening');
       const rect = curtain.getBoundingClientRect();
@@ -35,7 +33,7 @@
 
       curtainTimer = setTimeout(() => {
         curtain.classList.add('is-done');
-      }, 1180);
+      }, 1120);
     }, holdMs);
   }
 
@@ -57,10 +55,17 @@
     if (!el || prevValues[key] === value) return;
     prevValues[key] = value;
     el.textContent = value;
-    if (!prefersReducedMotion) {
-      el.classList.remove('tick');
-      void el.offsetWidth;
-      el.classList.add('tick');
+    if (!prefersReducedMotion && typeof el.animate === 'function') {
+      el.animate(
+        [
+          { transform: 'translateY(-3px) scale(1.05)', opacity: 0.72 },
+          { transform: 'none', opacity: 1 },
+        ],
+        {
+          duration: 180,
+          easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        }
+      );
     }
   }
 
@@ -75,13 +80,13 @@
 
     if (now >= FESTIVITIES_START && now < PHERAS_MIDNIGHT) {
       target = PHERAS_MIDNIGHT;
-      statusText = 'The Wedding Celebrations Have Begun · Pheras In';
+      statusText = 'शुभ विवाह उत्सव प्रारंभ · फेरे';
     } else if (now >= PHERAS_MIDNIGHT) {
       setDigit(elDays, 'days', '00');
       setDigit(elHours, 'hours', '00');
       setDigit(elMins, 'mins', '00');
       setDigit(elSecs, 'secs', '00');
-      if (elStatus) elStatus.textContent = 'Happily Ever After · #Deepinlovewithhimanshi';
+      if (elStatus) elStatus.textContent = 'शुभ विवाह संपन्न · #Deepinlovewithhimanshi';
       return;
     }
 
@@ -106,11 +111,41 @@
   setInterval(updateCountdown, 1000);
 
   /* ========================================================================
-     3. Scroll-Triggered Staggered Reveals & Progress Thread
+     3. Interactive Elephant Date-Reveal Cards (Click to Expand Events)
+     ======================================================================== */
+  const eventCards = Array.from(document.querySelectorAll('[data-event-card]'));
+
+  eventCards.forEach((card) => {
+    const trigger = card.querySelector('.date-trigger');
+    const panel = card.querySelector('.event-panel');
+    const label = card.querySelector('.tap-label');
+    if (!trigger || !panel) return;
+
+    trigger.addEventListener('click', (e) => {
+      const willOpen = !card.classList.contains('is-open');
+      card.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+      panel.setAttribute('aria-hidden', String(!willOpen));
+      if (label) {
+        label.textContent = willOpen ? 'Hide Events' : 'Tap for Events';
+      }
+
+      if (willOpen && canvas) {
+        const cRect = canvas.getBoundingClientRect();
+        const tRect = trigger.getBoundingClientRect();
+        const cx = (e.clientX || tRect.left + tRect.width / 2) - cRect.left;
+        const cy = (e.clientY || tRect.top + tRect.height / 2) - cRect.top;
+        spawnSparkleBurst(cx, cy, 18);
+      }
+    });
+  });
+
+  /* ========================================================================
+     4. Scroll-Triggered Reveals & GPU-Composited Progress Thread
      ======================================================================== */
   const animatedEls = Array.from(document.querySelectorAll('[data-animate]'));
-  const scrollThread = document.getElementById('scrollThread');
-  const coupleLayer = document.getElementById('coupleArtLayer');
+  const scrollThreadFill = document.getElementById('scrollThreadFill');
+  const coupleParallax = document.getElementById('coupleParallax');
   const familiesSection = document.querySelector('.families-section');
 
   function revealVisibleImmediately() {
@@ -152,19 +187,19 @@
     const doc = document.documentElement;
     const scrollTop = window.scrollY || doc.scrollTop || 0;
     const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+    const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
 
-    if (scrollThread) {
-      scrollThread.style.setProperty('--scroll-progress', `${pct.toFixed(1)}%`);
+    if (scrollThreadFill) {
+      scrollThreadFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
-    if (!prefersReducedMotion && coupleLayer && familiesSection) {
+    if (!prefersReducedMotion && coupleParallax && familiesSection) {
       const rect = familiesSection.getBoundingClientRect();
       const vh = window.innerHeight || 800;
       if (rect.bottom > 0 && rect.top < vh) {
         const progress = (vh - rect.top) / (vh + rect.height);
         const drift = (0.5 - progress) * 16;
-        coupleLayer.style.transform = `translate3d(0, ${drift.toFixed(1)}px, 0)`;
+        coupleParallax.style.transform = `translate3d(0, ${drift.toFixed(1)}px, 0)`;
       }
     }
   }
@@ -182,7 +217,7 @@
   onScrollUpdate();
 
   /* ========================================================================
-     4. Ambient Gold Stardust, Drifting Petals & Tap Sparkle Bursts
+     5. Ambient Gold Stardust, Drifting Petals & Tap Sparkle Bursts
      ======================================================================== */
   const canvas = document.getElementById('particlesCanvas');
   const ctx = canvas ? canvas.getContext('2d') : null;
@@ -383,7 +418,7 @@
   }
 
   /* ========================================================================
-     5. Save the Date (.ics), Share Invite & Replay Intro
+     6. Save the Date (.ics), Share Invite & Replay Intro
      ======================================================================== */
   const saveDateBtn = document.getElementById('saveDateBtn');
   const shareInviteBtn = document.getElementById('shareInviteBtn');
@@ -392,9 +427,10 @@
   function showToast(msg) {
     if (!shareToast) return;
     shareToast.textContent = msg;
+    shareToast.classList.add('is-shown');
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => {
-      shareToast.textContent = '';
+      shareToast.classList.remove('is-shown');
     }, 3200);
   }
 
@@ -403,15 +439,15 @@
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Himanshi & Deepanshu Wedding//EN',
+        'PRODID:-//Deepanshu & Himanshi Wedding//EN',
         'BEGIN:VEVENT',
-        'UID:himanshi-deepanshu-wedding-2027@invite',
-        'DTSTAMP:20261217T090000Z',
+        'UID:deepanshu-himanshi-wedding-2027@invite',
+        'DTSTAMP:20261221T090000Z',
         'DTSTART:20270121T033000Z',
         'DTEND:20270124T003000Z',
-        'SUMMARY:Wedding: Himanshi & Deepanshu (#Deepinlovewithhimanshi)',
+        'SUMMARY:Wedding: Deepanshu & Himanshi (#Deepinlovewithhimanshi)',
         'LOCATION:Hotel Shiv Vilas Palace, Saras Chauraha, NH-21, Agra Rd, Bharatpur, Rajasthan 321001',
-        'DESCRIPTION:21 Jan: Mehendi, Myra Bhat, Sufi & Cocktail | 22 Jan: Haldi, Lagan, Sangeet | 23 Jan: Chak Poojan, Baraat Welcome, Pheras',
+        'DESCRIPTION:22 Jan: Haldi (11 AM), Lagan (6 PM), Sangeet (7 PM) | 23 Jan: Chak Poojan (10 AM), Baraat Welcome (7 PM), Pheras (Midnight)',
         'END:VEVENT',
         'END:VCALENDAR',
       ].join('\r\n');
@@ -420,7 +456,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Himanshi-Deepanshu-Wedding.ics';
+      a.download = 'Deepanshu-Himanshi-Wedding.ics';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -432,8 +468,8 @@
   if (shareInviteBtn) {
     shareInviteBtn.addEventListener('click', async () => {
       const shareData = {
-        title: 'Himanshi & Deepanshu — Wedding Invitation',
-        text: 'You are warmly invited to the wedding of Himanshi & Deepanshu (21st – 23rd January 2027) at Hotel Shiv Vilas Palace, Bharatpur. #Deepinlovewithhimanshi',
+        title: 'Deepanshu & Himanshi — Wedding Invitation',
+        text: 'You are warmly invited to the wedding of Deepanshu & Himanshi (21st – 23rd January 2027) at Hotel Shiv Vilas Palace, Bharatpur. #Deepinlovewithhimanshi',
         url: window.location.href,
       };
       try {
@@ -460,8 +496,8 @@
 
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => playOpeningSequence(true), 260);
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      setTimeout(() => playOpeningSequence(true), 240);
     });
   }
 
