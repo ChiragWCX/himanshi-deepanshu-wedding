@@ -756,16 +756,16 @@ a:focus-visible,
 }
 
 .family-cards-col {
-  width: 61%;
+  width: 57%;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   position: relative;
   z-index: 2;
 }
 
 .family-card {
-  padding: 18px 14% 20px 8%;
+  padding: 16px 12% 18px 8%;
   border-radius: 22px;
   text-align: center;
 }
@@ -813,12 +813,12 @@ a:focus-visible,
   font-size: clamp(14px, 4vw, 18px) !important;
 }
 
-/* Full-length couple standing across right edge of both family cards */
+/* Full-length couple standing across right edge of both family cards (matching PDF scale) */
 .couple-art-layer {
   position: absolute;
-  right: -3.5%;
-  bottom: -8px;
-  width: 55%;
+  right: -6.5%;
+  bottom: -14px;
+  width: 67%;
   z-index: 3;
   pointer-events: none;
 }
@@ -1013,17 +1013,17 @@ a:focus-visible,
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 13px;
 }
 
 .event-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.38fr);
   align-items: baseline;
-  column-gap: 10px;
+  column-gap: 12px;
   font-family: var(--font-serif);
-  font-size: clamp(16px, 4.5vw, 20px);
-  line-height: 1.35;
+  font-size: clamp(20px, 5.4vw, 24px);
+  line-height: 1.38;
   color: var(--gold-main);
   transform: translateY(6px);
   transition: transform 280ms var(--ease-out);
