@@ -1209,29 +1209,15 @@ a:focus-visible,
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
   margin: 20px auto;
 }
 
-.ornament-line {
-  flex: 1;
-  max-width: 82px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(245, 203, 91, 0.72), transparent);
-}
-
-.ornament-diamonds {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.ornament-diamonds span {
-  width: 6px;
-  height: 6px;
-  transform: rotate(45deg);
-  border: 1px solid var(--gold-bright);
-  background: rgba(245, 203, 91, 0.28);
+.rsvp-divider-img {
+  width: 68%;
+  max-width: 240px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(245, 203, 91, 0.28));
 }
 
 .special-kicker {
