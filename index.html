@@ -70,8 +70,14 @@
     <!-- Ambient Gold Dust & Petal Particle Canvas -->
     <canvas class="particles-canvas" id="particlesCanvas" aria-hidden="true"></canvas>
 
-    <!-- Grand Opening Ceremony Curtain Overlay (auto-plays on open) -->
-    <div class="opening-curtain" id="openingCurtain" aria-hidden="true">
+    <!-- Grand Opening Ceremony Door Overlay (stays closed until guest taps to open & start music) -->
+    <div
+      class="opening-curtain"
+      id="openingCurtain"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Wedding Invitation Entrance"
+    >
       <div class="curtain-panel curtain-left">
         <div class="curtain-trim"></div>
       </div>
@@ -79,11 +85,21 @@
         <div class="curtain-trim"></div>
       </div>
       <div class="curtain-emblem">
-        <div class="emblem-halo"></div>
-        <img src="./assets/crest-logo.webp" alt="" class="emblem-crest" />
+        <div class="emblem-halo" aria-hidden="true"></div>
         <p class="emblem-blessing">
           <span class="mantra-bars">||</span> Shri Ganesha Namah <span class="mantra-bars">||</span>
         </p>
+        <img src="./assets/crest-logo.webp" alt="Deepanshu &amp; Himanshi Crest" class="emblem-crest" />
+        <h2 class="emblem-couple">
+          <span class="script-text">Deepanshu</span>
+          <span class="emblem-amp">&amp;</span>
+          <span class="script-text">Himanshi</span>
+        </h2>
+        <p class="emblem-dates">21<sup>st</sup> &ndash; 23<sup>rd</sup> January 2027</p>
+        <button type="button" class="gold-pill-btn curtain-open-btn" id="openInviteBtn">
+          <span>Open Invitation</span>
+          <span class="open-spark" aria-hidden="true">&#10022;</span>
+        </button>
       </div>
     </div>
 

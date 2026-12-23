@@ -9,32 +9,56 @@
   }
 
   /* ========================================================================
-     1. Grand Opening Curtain Sequence
+     1. Grand Opening Ceremony Door (Closed by Default; Tap to Open + Music)
      ======================================================================== */
   const curtain = document.getElementById('openingCurtain');
+  const openInviteBtn = document.getElementById('openInviteBtn');
   const replayBtn = document.getElementById('replayIntroBtn');
   let curtainTimer = null;
+  let doorOpened = false;
 
-  function playOpeningSequence(immediateReveal = false) {
-    if (!curtain || prefersReducedMotion) {
-      if (curtain) curtain.classList.add('is-done');
-      return;
-    }
-
+  function showClosedDoor() {
+    if (!curtain) return;
     clearTimeout(curtainTimer);
+    doorOpened = false;
+    document.body.classList.add('is-door-closed');
     curtain.classList.remove('is-done', 'is-opening');
     curtain.style.display = 'flex';
+  }
 
-    const holdMs = immediateReveal ? 220 : 520;
+  function openInvitationDoors(startMusic = true) {
+    if (!curtain || doorOpened) return;
+    doorOpened = true;
+    clearTimeout(curtainTimer);
+    document.body.classList.remove('is-door-closed');
+
+    if (startMusic) {
+      userMutedMusic = false;
+      tryStartMusic();
+    }
+
+    curtain.classList.add('is-opening');
+    const rect = curtain.getBoundingClientRect();
+    spawnSparkleBurst(rect.width * 0.5, rect.height * 0.48, 30);
+
+    const finishDelay = prefersReducedMotion ? 200 : 1120;
     curtainTimer = setTimeout(() => {
-      curtain.classList.add('is-opening');
-      const rect = curtain.getBoundingClientRect();
-      spawnSparkleBurst(rect.width * 0.5, rect.height * 0.45, 28);
+      curtain.classList.add('is-done');
+    }, finishDelay);
+  }
 
-      curtainTimer = setTimeout(() => {
-        curtain.classList.add('is-done');
-      }, 1120);
-    }, holdMs);
+  if (curtain) {
+    curtain.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitationDoors(true);
+    });
+  }
+
+  if (openInviteBtn) {
+    openInviteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitationDoors(true);
+    });
   }
 
   /* ========================================================================
@@ -497,7 +521,7 @@
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-      setTimeout(() => playOpeningSequence(true), 240);
+      setTimeout(() => showClosedDoor(), 240);
     });
   }
 
@@ -550,19 +574,6 @@
       }
     });
 
-    // Attempt immediate play; if blocked by mobile WebView/Safari, start on first tap
-    tryStartMusic();
-
-    const unlockEvents = ['pointerdown', 'touchstart', 'keydown'];
-    function onFirstInteract(e) {
-      if (musicBtn.contains(e.target)) return;
-      tryStartMusic();
-      unlockEvents.forEach((evt) => document.removeEventListener(evt, onFirstInteract, true));
-    }
-    unlockEvents.forEach((evt) =>
-      document.addEventListener(evt, onFirstInteract, { capture: true, passive: true })
-    );
-
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         wasPlayingBeforeHide = !bgMusic.paused;
@@ -581,5 +592,5 @@
      ======================================================================== */
   initParticles();
   startParticles();
-  playOpeningSequence(false);
+  showClosedDoor();
 })();
