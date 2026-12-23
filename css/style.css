@@ -266,12 +266,20 @@ a:focus-visible,
 
 .curtain-left {
   left: 0;
-  border-right: 1px solid rgba(245, 203, 91, 0.55);
+  border-right: 1px solid transparent;
 }
 
 .curtain-right {
   right: 0;
-  border-left: 1px solid rgba(245, 203, 91, 0.55);
+  border-left: 1px solid transparent;
+}
+
+.opening-curtain.is-opening .curtain-left {
+  border-right-color: rgba(245, 203, 91, 0.55);
+}
+
+.opening-curtain.is-opening .curtain-right {
+  border-left-color: rgba(245, 203, 91, 0.55);
 }
 
 .curtain-trim {
@@ -281,6 +289,12 @@ a:focus-visible,
   width: 3px;
   background: linear-gradient(180deg, #b87e14, #fbe89e, #d49b27, #fbe89e, #b87e14);
   box-shadow: 0 0 18px rgba(245, 203, 91, 0.5);
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out);
+}
+
+.opening-curtain.is-opening .curtain-trim {
+  opacity: 1;
 }
 
 .curtain-left .curtain-trim {
