@@ -1351,6 +1351,110 @@ a:focus-visible,
 }
 
 /* ==========================================================================
+   Floating Royal Music Pill
+   ========================================================================== */
+
+.music-fab-anchor {
+  position: fixed;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--shell-max);
+  padding-inline: 14px;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 45;
+}
+
+@media (max-width: 480px) {
+  .music-fab-anchor {
+    max-width: 100%;
+  }
+}
+
+.music-fab {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(105, 4, 4, 0.94), rgba(66, 1, 1, 0.97)) padding-box,
+    linear-gradient(135deg, #d89b26, #fbe89e, #c88d1e) border-box;
+  border: 1.3px solid transparent;
+  color: var(--gold-bright);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(6px);
+  transition: transform 140ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+
+.music-fab:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .music-fab:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.music-bars span {
+  width: 2.5px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--gold-bright);
+  transform-origin: bottom center;
+  transition: height 180ms var(--ease-out);
+}
+
+.music-bars span:nth-child(2) {
+  height: 10px;
+}
+
+.music-bars span:nth-child(3) {
+  height: 7px;
+}
+
+.music-fab.is-playing .music-bars span {
+  animation: eqPulse 0.9s ease-in-out infinite alternate;
+}
+
+.music-fab.is-playing .music-bars span:nth-child(2) {
+  animation-delay: 0.22s;
+  animation-duration: 0.72s;
+}
+
+.music-fab.is-playing .music-bars span:nth-child(3) {
+  animation-delay: 0.44s;
+  animation-duration: 1.05s;
+}
+
+@keyframes eqPulse {
+  0% {
+    transform: scaleY(0.42);
+  }
+  100% {
+    transform: scaleY(1.2);
+  }
+}
+
+/* ==========================================================================
    Scroll-Triggered Reveal Animations (One Entrance Per Container)
    ========================================================================== */
 
@@ -1502,7 +1606,8 @@ a:focus-visible,
   .couple-art,
   .beacon-ring,
   .emblem-halo,
-  .emblem-crest {
+  .emblem-crest,
+  .music-bars span {
     animation: none !important;
   }
 

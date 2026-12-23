@@ -502,6 +502,81 @@
   }
 
   /* ========================================================================
+     7. Background Wedding Song & Mobile Auto-Start
+     ======================================================================== */
+  const bgMusic = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicToggleBtn');
+  const musicLabel = document.getElementById('musicFabLabel');
+  let userMutedMusic = false;
+  let wasPlayingBeforeHide = false;
+
+  function syncMusicUI(playing) {
+    if (!musicBtn) return;
+    musicBtn.classList.toggle('is-playing', playing);
+    musicBtn.setAttribute('aria-pressed', String(playing));
+    musicBtn.setAttribute('aria-label', playing ? 'Pause wedding music' : 'Play wedding music');
+    if (musicLabel) {
+      musicLabel.textContent = playing ? 'Playing' : 'Play Music';
+    }
+  }
+
+  async function tryStartMusic() {
+    if (!bgMusic || userMutedMusic || !bgMusic.paused) return;
+    try {
+      await bgMusic.play();
+      syncMusicUI(true);
+    } catch (_) {
+      syncMusicUI(false);
+    }
+  }
+
+  if (bgMusic && musicBtn) {
+    bgMusic.volume = 0.75;
+
+    musicBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        userMutedMusic = false;
+        try {
+          await bgMusic.play();
+          syncMusicUI(true);
+        } catch (_) {
+          syncMusicUI(false);
+        }
+      } else {
+        userMutedMusic = true;
+        bgMusic.pause();
+        syncMusicUI(false);
+      }
+    });
+
+    // Attempt immediate play; if blocked by mobile WebView/Safari, start on first tap
+    tryStartMusic();
+
+    const unlockEvents = ['pointerdown', 'touchstart', 'keydown'];
+    function onFirstInteract(e) {
+      if (musicBtn.contains(e.target)) return;
+      tryStartMusic();
+      unlockEvents.forEach((evt) => document.removeEventListener(evt, onFirstInteract, true));
+    }
+    unlockEvents.forEach((evt) =>
+      document.addEventListener(evt, onFirstInteract, { capture: true, passive: true })
+    );
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        wasPlayingBeforeHide = !bgMusic.paused;
+        if (wasPlayingBeforeHide) {
+          bgMusic.pause();
+          syncMusicUI(false);
+        }
+      } else if (wasPlayingBeforeHide && !userMutedMusic) {
+        tryStartMusic();
+      }
+    });
+  }
+
+  /* ========================================================================
      Initialize
      ======================================================================== */
   initParticles();

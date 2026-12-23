@@ -507,6 +507,23 @@
       </div>
       <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
     </footer>
+
+    <!-- Background Wedding Song & Floating Royal Music Control -->
+    <audio id="bgMusic" src="./assets/wedding-song.mp3" loop preload="metadata"></audio>
+    <div class="music-fab-anchor">
+      <button
+        type="button"
+        class="music-fab"
+        id="musicToggleBtn"
+        aria-label="Play wedding music"
+        aria-pressed="false"
+      >
+        <span class="music-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="music-fab-label" id="musicFabLabel">Play Music</span>
+      </button>
+    </div>
   </main>
 
   <script src="./js/main.js"></script>
