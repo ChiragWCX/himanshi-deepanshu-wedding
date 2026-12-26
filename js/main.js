@@ -471,7 +471,7 @@
         'DTEND:20270124T003000Z',
         'SUMMARY:Wedding: Deepanshu & Himanshi (#Deepinlovewithhimanshi)',
         'LOCATION:Hotel Shiv Vilas Palace, Saras Chauraha, NH-21, Agra Rd, Bharatpur, Rajasthan 321001',
-        'DESCRIPTION:22 Jan: Haldi (11 AM), Lagan (6 PM), Sangeet (7 PM) | 23 Jan: Chak Poojan (10 AM), Baraat Welcome (7 PM), Pheras (Midnight)',
+        'DESCRIPTION:22 Jan: Haldi (11 AM), Lagan (6 PM), Sangeet (7 PM) | 23 Jan: Chak Pooja (10 AM), Gudchadi (5 PM), Baraat Procession (7 PM), Pheras (Midnight)',
         'END:VEVENT',
         'END:VCALENDAR',
       ].join('\r\n');
